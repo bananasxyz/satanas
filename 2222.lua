@@ -3176,8 +3176,8 @@ local ai=t:Create('ImageLabel',{
 AnchorPoint=Vector2.new(0,0.5);
 BackgroundTransparency=1;
 ImageColor3=t.AccentColor;
-Position=UDim2.new(0,-28,0,9);
-Size=UDim2.new(0,75,0,75);
+Position=UDim2.new(0,-28,0,7);
+Size=UDim2.new(0,75,0,71);
 Image='http://www.roblox.com/asset/?id=95545170565414';
 ZIndex=204;
 Parent=ae;
@@ -7930,52 +7930,79 @@ local ai=0.6
 local aj=1.5
 local ak=false
 
-local al=game:GetService("RunService")
-local am=game:GetService("Players")
-local an=am.LocalPlayer
 
-local ao,ap,aq,ar,as,at
 
-local function b()
-if ap then return true end
+local al={
+{cf=CFrame.new(3618.303,17.291,-6518.400,0.540,0.021,-0.841,-0.000,1.000,0.025,0.842,-0.014,0.540)},
+{cf=CFrame.new(3636.441,24.702,-6530.036,0.540,-0.138,-0.830,-0.000,0.987,-0.164,0.842,0.088,0.533)},
+{cf=CFrame.new(3672.740,23.105,-6553.326,0.540,0.067,-0.839,0.000,0.997,0.080,0.842,-0.043,0.538)},
+{cf=CFrame.new(3730.503,23.139,-6624.939,0.810,0.016,-0.587,-0.003,1.000,0.024,0.587,-0.018,0.809)},
+{cf=CFrame.new(3765.630,22.995,-7006.550,0.997,0.001,-0.083,0.000,1.000,0.016,0.083,-0.016,0.996)},
+{cf=CFrame.new(3683.595,23.215,-7098.825,0.754,-0.012,0.657,-0.000,1.000,0.018,-0.657,-0.014,0.754)},
+{cf=CFrame.new(3666.812,23.186,-7142.859,0.938,-0.007,0.347,0.000,1.000,0.021,-0.347,-0.020,0.938)},
+}
+local am=60
+local an=4
+local ao=30
 
-local c=game:GetService("ReplicatedStorage")
-local d,e=pcall(require,c.References)
-if not d then warn("[CC] References not found:",e);return false end
+local ap=game:GetService("RunService")
+local aq=game:GetService("Players")
+local ar=aq.LocalPlayer
 
-ao=e
-ap=ao.Utilities.Network
-aq=ao.Utilities.Time
+local as,at,b,c,d,e
 
-local f=an.PlayerScripts:FindFirstChild("RidingHandler",true)
-if not f then warn("[CC] RidingHandler not found");return false end
-ar=require(f)
+local function f()
+if at then return true end
 
-local g=an.PlayerScripts:FindFirstChild("CheckpointActivityHandler",true)
-if not g then warn("[CC] CheckpointActivityHandler not found");return false end
-as=require(g)
+local g=game:GetService("ReplicatedStorage")
+local h,i=pcall(require,g.References)
+if not h then warn("nigger lol:",i);return false end
 
-local h,i=pcall(function()
+as=i
+at=as.Utilities.Network
+b=as.Utilities.Time
+
+local j=ar.PlayerScripts:FindFirstChild("RidingHandler",true)
+if not j then warn("nigger lol");return false end
+c=require(j)
+
+local k=ar.PlayerScripts:FindFirstChild("CheckpointActivityHandler",true)
+if not k then warn("nigger lol");return false end
+d=require(k)
+
+local l,m=pcall(function()
 return workspace.Islands["Training Island"]["Cross Country"].CheckpointActivity
 end)
-if not h then warn("[CC] CheckpointActivity not found:",i);return false end
-at=i
+if not l then warn("nigger lol:",m);return false end
+e=m
 
 return true
 end
 
 
-local function c(d)
-local e=Instance.new("Attachment")
-e.Parent=d
-local f=Instance.new("LinearVelocity")
-f.Attachment0=e
-f.MaxForce=1e6
-f.RelativeTo=Enum.ActuatorRelativeTo.World
-f.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
-f.VectorVelocity=Vector3.zero
-f.Parent=d
-return f,e
+local function g()
+local h=workspace:FindFirstChild("Islands")
+local i=h and h:FindFirstChild("Training Island")
+local j=i and i:FindFirstChild("Trees")
+if j then
+j:Destroy()
+elseif ak then
+warn("nigger lol")
+end
+end
+
+
+local function h(i)
+local j=Instance.new("Attachment")
+j.Parent=i
+local k=Instance.new("LinearVelocity")
+k.Attachment0=j
+k.MaxForce=1e6
+k.RelativeTo=Enum.ActuatorRelativeTo.World
+k.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
+k.VectorVelocity=Vector3.zero
+k.Parent=i
+return k,j
 end
 
 
@@ -7983,225 +8010,311 @@ end
 
 
 
-local d=nil
-local e=nil
-local f=nil
-
-local function g(h)
-if f then return end
-
-d=Instance.new("Attachment")
-d.Parent=h
-
-
-e=Instance.new("Attachment")
-e.WorldCFrame=CFrame.new(h.Position)
-e.Parent=workspace.Terrain
-
-f=Instance.new("AlignOrientation")
-f.Attachment0=d
-f.Attachment1=e
-f.MaxTorque=1e6
-f.MaxAngularVelocity=40
-f.Responsiveness=50
-f.RigidityEnabled=false
-
-f.PrimaryAxisOnly=false
-f.ReactionTorqueEnabled=false
-f.Parent=h
-
-
-
-end
-
-local function h()
-if f then f:Destroy();f=nil end
-if d then d:Destroy();d=nil end
-if e then e:Destroy();e=nil end
-end
-
-
-local function i()
-return ar and ar.GetCurrentMount and ar.GetCurrentMount()
-end
-
-local function j(k)
-return k and k.instance and k.instance:FindFirstChild("HumanoidRootPart")
-end
-
-
-
-
+local i=nil
+local j=nil
 local k=nil
 
 local function l(m)
-local n=m and m.instance and
-m.instance:FindFirstChildOfClass("Humanoid")
-if not n then return end
-k=n
-n:ChangeState(Enum.HumanoidStateType.Physics)
+if k then return end
+
+i=Instance.new("Attachment")
+i.Parent=m
+
+
+j=Instance.new("Attachment")
+j.WorldCFrame=CFrame.new(m.Position)
+j.Parent=workspace.Terrain
+
+k=Instance.new("AlignOrientation")
+k.Attachment0=i
+k.Attachment1=j
+k.MaxTorque=1e6
+k.MaxAngularVelocity=40
+k.Responsiveness=50
+k.RigidityEnabled=false
+
+k.PrimaryAxisOnly=false
+k.ReactionTorqueEnabled=false
+k.Parent=m
+
+
+
 end
 
 local function m()
-if k then
-k:ChangeState(Enum.HumanoidStateType.Running)
-k=nil
+if k then k:Destroy();k=nil end
+if i then i:Destroy();i=nil end
+if j then j:Destroy();j=nil end
+end
+
+
+local function n()
+return c and c.GetCurrentMount and c.GetCurrentMount()
+end
+
+local function o(p)
+return p and p.instance and p.instance:FindFirstChild("HumanoidRootPart")
+end
+
+
+
+
+local p=nil
+
+local function q(r)
+local s=r and r.instance and
+r.instance:FindFirstChildOfClass("Humanoid")
+if not s then return end
+p=s
+s:ChangeState(Enum.HumanoidStateType.Physics)
+end
+
+local function r()
+if p then
+p:ChangeState(Enum.HumanoidStateType.Running)
+p=nil
 end
 end
 
 
-local n={}
-local o=100
+local s={}
+local t=100
 
-local function p(q)
-return math.round(q.X*o)..","..
-math.round(q.Y*o)..","..
-math.round(q.Z*o)
+local function u(v)
+return math.round(v.X*t)..","..
+math.round(v.Y*t)..","..
+math.round(v.Z*t)
 end
 
-local function q()
-n={}
-for r,s in at:GetDescendants()do
-if s:IsA("Part")and s.Shape==Enum.PartType.Ball then
-n[p(s.Position)]=s
+local function v()
+s={}
+for w,x in e:GetDescendants()do
+if x:IsA("Part")and x.Shape==Enum.PartType.Ball then
+s[u(x.Position)]=x
 end
 end
 end
 
-local function r(s)
-return n[p(s)]
+local function w(x)
+return s[u(x)]
 end
 
 
-local s,t,u,v,w,x
-local y=false
+local x,y,z,A,B,C
+local D=false
+local E=0
 
-local function z()
-y=false
-if u then pcall(function()u:Disconnect()end);u=nil end
-if v then pcall(function()v:Disconnect()end);v=nil end
-if s then
-pcall(function()s.VectorVelocity=Vector3.zero;s:Destroy()end)
-s=nil
-end
-if t then pcall(function()t:Destroy()end);t=nil end
-m()
-h()
-n={}
+local function F()
+D=false
+E+=1
+if z then pcall(function()z:Disconnect()end);z=nil end
+if A then pcall(function()A:Disconnect()end);A=nil end
+if x then
+pcall(function()x.VectorVelocity=Vector3.zero;x:Destroy()end)
 x=nil
 end
-
-local function A()
-ap:FireServer("CheckpointActivity","TriggerInteractable",at)
-task.wait(2)
-q()
-w=0
+if y then pcall(function()y:Destroy()end);y=nil end
+r()
+m()
+s={}
+C=nil
 end
 
-local function B()
-if y then return end
-if not b()then
-warn("[CC] Cannot start — refs failed to resolve")
+local function G()
+at:FireServer("CheckpointActivity","TriggerInteractable",e)
+task.wait(2)
+v()
+B=0
+end
+
+
+
+
+
+
+local function H(I)
+if typeof(I)=="Vector3"then return I end
+if typeof(I)=="CFrame"then return I.Position end
+if type(I)=="table"and typeof(I.cf)=="CFrame"then
+return I.cf.Position
+end
+return nil
+end
+local function I(J)
+return typeof(J)=="Vector3"
+and J.X==J.X and J.Y==J.Y and J.Z==J.Z
+and math.abs(J.X)<math.huge
+and math.abs(J.Y)<math.huge
+and math.abs(J.Z)<math.huge
+end
+
+local function J(K)
+pcall(function()K.AssemblyLinearVelocity=Vector3.zero end)
+end
+
+local function K(L,M)
+local N=1
+local O=os.clock()+ao
+
+while D and ac and E==M do
+if not L.Parent then
+warn("nigger lol")
+return false
+end
+if os.clock()>O then
+warn(("nigger lol"):format(N,#al))
+J(L)
+return false
+end
+
+local P=H(al[N])
+if not P or not I(P)then
+warn(("nigger lol"):format(N))
+J(L)
+return false
+end
+
+local Q=P-L.Position
+if Q.Magnitude<=an then
+if N==#al then
+J(L)
+return true
+end
+N+=1
+else
+L.AssemblyLinearVelocity=Q.Unit*am
+end
+
+ap.Heartbeat:Wait()
+end
+
+J(L)
+return false
+end
+
+local function L()
+if D then return end
+if not f()then
+warn("nigger lol")
 return
 end
 
-local C=i()
-if not C then warn("[CC] Mount up before enabling");return end
-local D=j(C)
-if not D then warn("[CC] No HumanoidRootPart on mount");return end
+local M=n()
+if not M then warn("nigger lol");return end
+local N=o(M)
+if not N then warn("nigger lol");return end
 
-x=C
-y=true
-w=0
-s,t=c(D)
+E+=1
+local O=E
+C=M
+D=true
+B=0
 
 
 
-l(C)
-g(D)
-A()
+q(M)
+l(N)
 
-v=as.ActivityChanged:Connect(function()
-if not y then return end
-task.wait(0.3)
-if as.currentObject==nil then
-if s then s.VectorVelocity=Vector3.zero end
-n={}
-task.wait(aj)
-if y and ac then
-local E=i()
-if E then
-l(E)
-local F=j(E)
-if F then g(F)end
+if al then
+if not K(N,O)then
+if E==O then
+warn("nigger lol")
+F()
 end
-A()
+return
+end
+else
+warn("nigger lol")
+end
+
+if E~=O then return end
+
+
+
+x,y=h(N)
+G()
+
+A=d.ActivityChanged:Connect(function()
+if not D then return end
+task.wait(0.3)
+if d.currentObject==nil then
+if x then x.VectorVelocity=Vector3.zero end
+s={}
+task.wait(aj)
+if D and ac then
+local P=n()
+if P then
+q(P)
+local Q=o(P)
+if Q then l(Q)end
+end
+G()
 end
 end
 end)
 
-u=al.Heartbeat:Connect(function()
-if not ac or not y then
-if s then s.VectorVelocity=Vector3.zero end
+z=ap.Heartbeat:Connect(function()
+if not ac or not D then
+if x then x.VectorVelocity=Vector3.zero end
 return
 end
 
-local E=i()
-if not E then if s then s.VectorVelocity=Vector3.zero end;return end
-local F=j(E)
-if not F then if s then s.VectorVelocity=Vector3.zero end;return end
+local P=n()
+if not P then if x then x.VectorVelocity=Vector3.zero end;return end
+local Q=o(P)
+if not Q then if x then x.VectorVelocity=Vector3.zero end;return end
 
 
-local G=os.clock()
-if G-w>=ai then
-w=G
-E.lastTimeJumped=aq.Get()
+local R=os.clock()
+if R-B>=ai then
+B=R
+P.lastTimeJumped=b.Get()
 end
 
 
-local H=as.currentObject
-if not H then
-if s then s.VectorVelocity=Vector3.zero end
+local S=d.currentObject
+if not S then
+if x then x.VectorVelocity=Vector3.zero end
 return
 end
 
-local I=H.checkpointStep
-local J=H.checkpoints[I]
-local K=J and J.checkpoints and J.checkpoints[1]
-if not K then
-if s then s.VectorVelocity=Vector3.zero end
+local T=S.checkpointStep
+local U=S.checkpoints[T]
+local V=U and U.checkpoints and U.checkpoints[1]
+if not V then
+if x then x.VectorVelocity=Vector3.zero end
 return
 end
 
-local L=K.position
-local M=F.Position
-local N=(L-M).Magnitude
+local W=V.position
+local X=Q.Position
+local Y=(W-X).Magnitude
 
 
-local O=N<=af and ae or 0
-local P=(Vector3.new(L.X,L.Y+O,L.Z)-M).Unit
-s.VectorVelocity=P*ad
+local Z=Y<=af and ae or 0
+local _=(Vector3.new(W.X,W.Y+Z,W.Z)-X).Unit
+x.VectorVelocity=_*ad
 
 
-if e then
-local Q=Vector3.new(P.X,0,P.Z)
-local R=Q.Magnitude>0.01
-and CFrame.new(F.Position,F.Position+Q)
-or CFrame.new(F.Position)
+if j then
+local au=Vector3.new(_.X,0,_.Z)
+local av=au.Magnitude>0.01
+and CFrame.new(Q.Position,Q.Position+au)
+or CFrame.new(Q.Position)
 
-e.WorldCFrame=CFrame.fromMatrix(
-F.Position,
-R.RightVector,
+j.WorldCFrame=CFrame.fromMatrix(
+Q.Position,
+av.RightVector,
 Vector3.new(0,1,0),
--R.LookVector
+-av.LookVector
 )
 end
 
 
-if N<=ah then
-local Q=r(L)
-if Q then
-firetouchinterest(F,Q,0)
+if Y<=ah then
+local au=w(W)
+if au then
+firetouchinterest(Q,au,0)
 end
 end
 end)
@@ -8209,27 +8322,58 @@ end
 
 
 return{
-setEnabled=function(C)
-ac=C
-if C and not y then
-B()
-elseif not C and y then
-z()
+setEnabled=function(au)
+ac=au
+if au then
+g()
+if not D then
+task.spawn(L)
+end
+elseif D then
+F()
 end
 end,
 
 
 
-setNoclip=function(C)end,
+setWaypoints=function(au)
+if au==nil then
+al=nil
+return true
+end
+if type(au)~="table"or#au==0 then
+warn("nigger lol")
+return false
+end
+local av={}
+for M,N in ipairs(au)do
+local O=H(N)
+if not O or not I(O)then
+warn("nigger lol")
+return false
+end
+av[M]=N
+end
+al=av
+return true
+end,
 
-setMoveSpeed=function(C)ad=C end,
-setYBias=function(C)ae=C end,
-setCloseDist=function(C)af=C end,
-setTriggerDist=function(C)ah=C end,
-setJumpInterval=function(C)ai=C end,
-setRetriggerDelay=function(C)aj=C end,
-setDebug=function(C)ak=C end,
-stop=z,
+setTravelSpeed=function(au)am=au end,
+setArriveDist=function(au)an=au end,
+setTravelTimeout=function(au)ao=au end,
+
+
+
+setNoclip=function(au)end,
+
+setMoveSpeed=function(au)ad=au end,
+setYBias=function(au)ae=au end,
+setCloseDist=function(au)af=au end,
+setTriggerDist=function(au)ah=au end,
+setJumpInterval=function(au)ai=au end,
+setRetriggerDelay=function(au)aj=au end,
+setDebug=function(au)ak=au end,
+stop=F,
 }
 end
 
@@ -8267,308 +8411,308 @@ local as=aq.LocalPlayer
 local at=workspace.CurrentCamera
 
 
+local au=false
+local av=nil
 local b=false
-local c=nil
-local d=false
-local e=0
-local f={}
+local c=0
+local d={}
 
 
-local g,h,i,j
+local e,f,g,h
 
-local function k()
-if h then return true end
+local function i()
+if f then return true end
 
-local l,m=pcall(require,game:GetService("ReplicatedStorage").References)
-if not l then warn("[AT] References failed:",m);return false end
-g=m
-h=g.Utilities
+local j,k=pcall(require,game:GetService("ReplicatedStorage").References)
+if not j then warn("[AT] References failed:",k);return false end
+e=k
+f=e.Utilities
 
-local n=as.PlayerScripts:FindFirstChild("Data",true)
-if not n then warn("[AT] Data not found");return false end
-local o,p=pcall(require,n)
-if not o then warn("[AT] Data require failed:",p);return false end
-i=p
+local l=as.PlayerScripts:FindFirstChild("Data",true)
+if not l then warn("[AT] Data not found");return false end
+local m,n=pcall(require,l)
+if not m then warn("[AT] Data require failed:",n);return false end
+g=n
 
-local q=as.PlayerScripts:FindFirstChild("CharacterHandler",true)
-if not q then warn("[AT] CharacterHandler not found");return false end
-local r,s=pcall(require,q)
-if not r then warn("[AT] CharacterHandler require failed:",s);return false end
-j=s
+local o=as.PlayerScripts:FindFirstChild("CharacterHandler",true)
+if not o then warn("[AT] CharacterHandler not found");return false end
+local p,q=pcall(require,o)
+if not p then warn("[AT] CharacterHandler require failed:",q);return false end
+h=q
 
 return true
 end
 
 
-local l={"LowerTorso","UpperTorso","HumanoidRootPart"}
+local j={"LowerTorso","UpperTorso","HumanoidRootPart"}
 
-local function m()
-for n,o in f do pcall(function()o:Disconnect()end)end
-f={}
+local function k()
+for l,m in d do pcall(function()m:Disconnect()end)end
+d={}
 if not an then return end
 
-local n=as.Character
-if not n then return end
+local l=as.Character
+if not l then return end
 
-for o,p in l do
-local q=n:FindFirstChild(p,true)
-if q and q:IsA("BasePart")then
-q.CanCollide=false
-table.insert(f,q:GetPropertyChangedSignal("CanCollide"):Connect(function()
-if an and q.CanCollide then
-q.CanCollide=false
+for m,n in j do
+local o=l:FindFirstChild(n,true)
+if o and o:IsA("BasePart")then
+o.CanCollide=false
+table.insert(d,o:GetPropertyChangedSignal("CanCollide"):Connect(function()
+if an and o.CanCollide then
+o.CanCollide=false
 end
 end))
 end
 end
 end
 
-local function n()
-for o,p in f do pcall(function()p:Disconnect()end)end
-f={}
+local function l()
+for m,n in d do pcall(function()n:Disconnect()end)end
+d={}
 
-local o=as.Character
-if not o then return end
-for p,q in l do
-local r=o:FindFirstChild(q,true)
-if r and r:IsA("BasePart")then r.CanCollide=true end
+local m=as.Character
+if not m then return end
+for n,o in j do
+local p=m:FindFirstChild(o,true)
+if p and p:IsA("BasePart")then p.CanCollide=true end
 end
 end
 
 
 as.CharacterAdded:Connect(function()
 task.wait(1.5)
-d=false
-e=0
-if an then m()end
+b=false
+c=0
+if an then k()end
 end)
 
 
-local function o(p)
-local q=as.Character
-if not q then return end
-local r=q:FindFirstChild("HumanoidRootPart")
-if not r then return end
+local function m(n)
+local o=as.Character
+if not o then return end
+local p=o:FindFirstChild("HumanoidRootPart")
+if not p then return end
 
-local s=q:FindFirstChildOfClass("Humanoid")
-if s then s.PlatformStand=true end
+local q=o:FindFirstChildOfClass("Humanoid")
+if q then q.PlatformStand=true end
 
-local t=Instance.new("Attachment")
-t.Parent=r
+local r=Instance.new("Attachment")
+r.Parent=p
 
-local u=Instance.new("LinearVelocity")
-u.Attachment0=t
-u.MaxForce=1e6
-u.RelativeTo=Enum.ActuatorRelativeTo.World
-u.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
-u.VectorVelocity=Vector3.zero
-u.Parent=r
+local s=Instance.new("LinearVelocity")
+s.Attachment0=r
+s.MaxForce=1e6
+s.RelativeTo=Enum.ActuatorRelativeTo.World
+s.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
+s.VectorVelocity=Vector3.zero
+s.Parent=p
 
-local v=false
+local t=false
 
-local w=ap.Heartbeat:Connect(function()
-local w=as.Character and as.Character:FindFirstChild("HumanoidRootPart")
-if not w or not u.Parent then v=true;return end
+local u=ap.Heartbeat:Connect(function()
+local u=as.Character and as.Character:FindFirstChild("HumanoidRootPart")
+if not u or not s.Parent then t=true;return end
 
-local x=p-w.Position
-local y=x.Magnitude
+local v=n-u.Position
+local w=v.Magnitude
 
-if y<am then
-u.VectorVelocity=Vector3.zero
-v=true
+if w<am then
+s.VectorVelocity=Vector3.zero
+t=true
 else
-u.VectorVelocity=x.Unit*math.min(y*8,al)
+s.VectorVelocity=v.Unit*math.min(w*8,al)
 end
 end)
 
-local x=tick()+8
-while not v and tick()<x do
+local v=tick()+8
+while not t and tick()<v do
 task.wait(0.05)
 end
 
-w:Disconnect()
-u:Destroy()
-t:Destroy()
-if s then s.PlatformStand=false end
+u:Disconnect()
+s:Destroy()
+r:Destroy()
+if q then q.PlatformStand=false end
 
 
-if an then m()end
+if an then k()end
 end
 
-local function p(q)
-o(q+Vector3.new(0,4,0))
+local function n(o)
+m(o+Vector3.new(0,4,0))
 end
 
 
-local function q()
-if d then return end
-local r=tick()
-if(r-e)<ae then return end
+local function o()
+if b then return end
+local p=tick()
+if(p-c)<ae then return end
 
-local s,t=pcall(function()
-local s=i.GetLocal({"quickEquipment","Tool"})
-if not s then return end
+local q,r=pcall(function()
+local q=g.GetLocal({"quickEquipment","Tool"})
+if not q then return end
 
-local t=i.GetLocal({"temporary","equippedEquipment"})
-if tostring(t)==tostring(s)then return end
+local r=g.GetLocal({"temporary","equippedEquipment"})
+if tostring(r)==tostring(q)then return end
 
-d=true
-e=tick()
+b=true
+c=tick()
 
-for u=1,af do
-h.Network:FireServer("QuickEquipment","Use","Tool")
+for s=1,af do
+f.Network:FireServer("QuickEquipment","Use","Tool")
 task.wait(ah)
-local v=i.GetLocal({"temporary","equippedEquipment"})
-if tostring(v)==tostring(s)then break end
+local t=g.GetLocal({"temporary","equippedEquipment"})
+if tostring(t)==tostring(q)then break end
 end
 
-d=false
+b=false
 end)
 
-if not s then
-d=false
-warn("[AT] equipShovel error:",t)
+if not q then
+b=false
+warn("[AT] equipShovel error:",r)
 end
 end
 
-local function r()
+local function p()
 pcall(function()
-h.Network:FireServer(
+f.Network:FireServer(
 "Inventory","Use",
-i.GetLocal({"quickEquipment","Tool"}),
+g.GetLocal({"quickEquipment","Tool"}),
 "Unequip"
 )
 end)
 task.wait(0.4)
-d=false
-e=0
-q()
+b=false
+c=0
+o()
 task.wait(0.4)
 end
 
 
-local function s()
-local t,u=pcall(function()
-return h.Network:InvokeServer("BuriedTreasure","GetPoint")
+local function q()
+local r,s=pcall(function()
+return f.Network:InvokeServer("BuriedTreasure","GetPoint")
 end)
-if t and u then return u end
+if r and s then return s end
 return nil
 end
 
 
 
-local function t(u)
+local function r(s)
 pcall(function()
-local v=at.ViewportSize
-local w=Vector2.new(v.X/2,v.Y/2)
-for x=1,u do
-ar:ClickButton1(w,at.CFrame)
+local t=at.ViewportSize
+local u=Vector2.new(t.X/2,t.Y/2)
+for v=1,s do
+ar:ClickButton1(u,at.CFrame)
 task.wait(ak)
 end
 end)
 end
 
 
-local function u()
-b=true
+local function s()
+au=true
 
-if an then m()end
+if an then k()end
 
-c=task.spawn(function()
-while b and ac do
+av=task.spawn(function()
+while au and ac do
 task.wait(ad)
 
 
-q()
+o()
 task.wait(0.6)
 
 
-local v=nil
-local w=0
+local t=nil
+local u=0
 
-while not v and w<10 do
-if not b or not ac then break end
-v=s()
-if not v then
-w+=1
-r()
+while not t and u<10 do
+if not au or not ac then break end
+t=q()
+if not t then
+u+=1
+p()
 task.wait(0.5)
 end
 end
 
-if not v then
+if not t then
 if ao then print("[AT] No treasure point found — retrying")end
 task.wait(1)
 continue
 end
 
-if ao then print("[AT] Treasure at",tostring(v))end
+if ao then print("[AT] Treasure at",tostring(t))end
 
 
-p(v)
+n(t)
 
 
-if not j.object:InRange(v,ai)then
+if not h.object:InRange(t,ai)then
 if ao then print("[AT] Not in range — re-teleporting")end
-p(v)
+n(t)
 end
 
 
-r()
-r()
+p()
+p()
 task.wait(0.3)
 
 
-t(aj)
+r(aj)
 task.wait(1.5)
 
 
-r()
+p()
 task.wait(1)
 end
 
-b=false
+au=false
 if ao then print("[AT] Loop exited.")end
 end)
 end
 
-local function v()
-b=false
-c=nil
-n()
+local function t()
+au=false
+av=nil
+l()
 end
 
 
 return{
-setEnabled=function(w)
-ac=w
-if w and not b then
-if not k()then
+setEnabled=function(u)
+ac=u
+if u and not au then
+if not i()then
 warn("[AT] Cannot start — refs failed")
 ac=false
 return
 end
-u()
-elseif not w and b then
-v()
+s()
+elseif not u and au then
+t()
 end
 end,
 
-setNoclip=function(w)
-an=w
-if b then
-if w then m()else n()end
+setNoclip=function(u)
+an=u
+if au then
+if u then k()else l()end
 end
 end,
 
-setDigClicks=function(w)aj=w end,
-setDigClickDelay=function(w)ak=w end,
-setDigRange=function(w)ai=w end,
-setTeleSpeed=function(w)al=w end,
-setPollInterval=function(w)ad=w end,
-setEquipCooldown=function(w)ae=w end,
-setDebug=function(w)ao=w end,
-stop=v,
+setDigClicks=function(u)aj=u end,
+setDigClickDelay=function(u)ak=u end,
+setDigRange=function(u)ai=u end,
+setTeleSpeed=function(u)al=u end,
+setPollInterval=function(u)ad=u end,
+setEquipCooldown=function(u)ae=u end,
+setDebug=function(u)ao=u end,
+stop=t,
 }
 end
 
@@ -8604,110 +8748,110 @@ local ao=an.LocalPlayer
 local ap,aq,ar,as
 local at
 
-local function b()
+local function au()
 if ap then return true end
 
-local c=game:GetService("ReplicatedStorage")
-local d,e=pcall(require,c.References)
-if not d then warn("[SS] References failed:",e);return false end
+local av=game:GetService("ReplicatedStorage")
+local b,c=pcall(require,av.References)
+if not b then warn("[SS] References failed:",c);return false end
 
-ap=e.Utilities.Network
-aq=e.Utilities.Time
+ap=c.Utilities.Network
+aq=c.Utilities.Time
 
-local f=ao.PlayerScripts:FindFirstChild("RidingHandler",true)
-if not f then warn("[SS] RidingHandler not found");return false end
-ar=require(f)
+local d=ao.PlayerScripts:FindFirstChild("RidingHandler",true)
+if not d then warn("[SS] RidingHandler not found");return false end
+ar=require(d)
 
-local g=ao.PlayerScripts:FindFirstChild("CheckpointActivityHandler",true)
-if not g then warn("[SS] CheckpointActivityHandler not found");return false end
-as=require(g)
+local e=ao.PlayerScripts:FindFirstChild("CheckpointActivityHandler",true)
+if not e then warn("[SS] CheckpointActivityHandler not found");return false end
+as=require(e)
 
 
-local h,i=pcall(function()
+local f,g=pcall(function()
 return workspace.Islands["Training Island"]["Outdoor Arena"]
 .DynamicArena._LAYOUT.CheckpointActivity
 end)
-if not h or not i then
-warn("[SS] CheckpointActivity instance not found:",i)
+if not f or not g then
+warn("[SS] CheckpointActivity instance not found:",g)
 return false
 end
-at=i
+at=g
 
 return true
 end
 
 
-local c={"Collision","BallCollision","HumanoidRootPart"}
-local d={"LowerTorso","UpperTorso"}
-local e={}
+local av={"Collision","BallCollision","HumanoidRootPart"}
+local b={"LowerTorso","UpperTorso"}
+local c={}
+
+local function d(e)
+for f,g in c do pcall(function()g:Disconnect()end)end
+c={}
+if not ak or not e then return end
+
+for f,g in av do
+local h=e.instance:FindFirstChild(g,true)
+if h and h:IsA("BasePart")then
+h.CanCollide=false
+table.insert(c,h:GetPropertyChangedSignal("CanCollide"):Connect(function()
+if ak and h.CanCollide then h.CanCollide=false end
+end))
+end
+end
+
+local f=ao.Character
+if f then
+for g,h in b do
+local i=f:FindFirstChild(h,true)
+if i and i:IsA("BasePart")then
+i.CanCollide=false
+table.insert(c,i:GetPropertyChangedSignal("CanCollide"):Connect(function()
+if ak and i.CanCollide then i.CanCollide=false end
+end))
+end
+end
+end
+end
+
+local function e(f)
+for g,h in c do pcall(function()h:Disconnect()end)end
+c={}
+if not f then return end
+for g,h in av do
+local i=f.instance:FindFirstChild(h,true)
+if i and i:IsA("BasePart")then i.CanCollide=true end
+end
+local g=ao.Character
+if g then
+for h,i in b do
+local j=g:FindFirstChild(i,true)
+if j and j:IsA("BasePart")then j.CanCollide=true end
+end
+end
+end
+
 
 local function f(g)
-for h,i in e do pcall(function()i:Disconnect()end)end
-e={}
-if not ak or not g then return end
-
-for h,i in c do
-local j=g.instance:FindFirstChild(i,true)
-if j and j:IsA("BasePart")then
-j.CanCollide=false
-table.insert(e,j:GetPropertyChangedSignal("CanCollide"):Connect(function()
-if ak and j.CanCollide then j.CanCollide=false end
-end))
-end
-end
-
-local h=ao.Character
-if h then
-for i,j in d do
-local k=h:FindFirstChild(j,true)
-if k and k:IsA("BasePart")then
-k.CanCollide=false
-table.insert(e,k:GetPropertyChangedSignal("CanCollide"):Connect(function()
-if ak and k.CanCollide then k.CanCollide=false end
-end))
-end
-end
-end
-end
-
-local function g(h)
-for i,j in e do pcall(function()j:Disconnect()end)end
-e={}
-if not h then return end
-for i,j in c do
-local k=h.instance:FindFirstChild(j,true)
-if k and k:IsA("BasePart")then k.CanCollide=true end
-end
-local i=ao.Character
-if i then
-for j,k in d do
-local l=i:FindFirstChild(k,true)
-if l and l:IsA("BasePart")then l.CanCollide=true end
-end
-end
+local h=Instance.new("Attachment")
+h.Parent=g
+local i=Instance.new("LinearVelocity")
+i.Attachment0=h
+i.MaxForce=1e6
+i.RelativeTo=Enum.ActuatorRelativeTo.World
+i.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
+i.VectorVelocity=Vector3.zero
+i.Parent=g
+return i,h
 end
 
 
-local function h(i)
-local j=Instance.new("Attachment")
-j.Parent=i
-local k=Instance.new("LinearVelocity")
-k.Attachment0=j
-k.MaxForce=1e6
-k.RelativeTo=Enum.ActuatorRelativeTo.World
-k.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector
-k.VectorVelocity=Vector3.zero
-k.Parent=i
-return k,j
-end
-
-
-local function i()
+local function g()
 return ar and ar.GetCurrentMount and ar.GetCurrentMount()
 end
 
-local function j(k)
-return k and k.instance and k.instance:FindFirstChild("HumanoidRootPart")
+local function h(i)
+return i and i.instance and i.instance:FindFirstChild("HumanoidRootPart")
 end
 
 
@@ -8715,184 +8859,184 @@ end
 
 
 
-local function k()
-local l=as and as.currentObject
-if not l then return nil end
+local function i()
+local j=as and as.currentObject
+if not j then return nil end
 
 
-local m=l.actualCheckpointStep or l.checkpointStep
-if not m then return nil end
+local k=j.actualCheckpointStep or j.checkpointStep
+if not k then return nil end
 
 
-local n={}
-for o,p in ipairs(l.checkpoints or{})do
-for q,r in ipairs(p.checkpoints or{})do
-if r.position then
-table.insert(n,{
-position=r.position,
-size=r.size or 7.5,
+local l={}
+for m,n in ipairs(j.checkpoints or{})do
+for o,p in ipairs(n.checkpoints or{})do
+if p.position then
+table.insert(l,{
+position=p.position,
+size=p.size or 7.5,
 })
 end
 end
 end
 
-if#n==0 then return nil end
-return n,m
+if#l==0 then return nil end
+return l,k
 end
 
 
 
-local function l()
-local m=as and as.currentObject
-if not m then return nil end
+local function j()
+local k=as and as.currentObject
+if not k then return nil end
 
-local n,o=k()
-if not n then return nil end
+local l,m=i()
+if not l then return nil end
 
-local p=((o-1)%#n)+1
-return n[p],p,#n
+local n=((m-1)%#l)+1
+return l[n],n,#l
 end
 
 
-local m,n,o,p,q,r
-local s=false
+local k,l,m,n,o,p
+local q=false
 
-local function t()
-s=false
-if o then pcall(function()o:Disconnect()end);o=nil end
-if p then pcall(function()p:Disconnect()end);p=nil end
-if m then
-pcall(function()m.VectorVelocity=Vector3.zero;m:Destroy()end)
-m=nil
+local function r()
+q=false
+if m then pcall(function()m:Disconnect()end);m=nil end
+if n then pcall(function()n:Disconnect()end);n=nil end
+if k then
+pcall(function()k.VectorVelocity=Vector3.zero;k:Destroy()end)
+k=nil
 end
-if n then pcall(function()n:Destroy()end);n=nil end
-g(r)
-r=nil
+if l then pcall(function()l:Destroy()end);l=nil end
+e(p)
+p=nil
 end
 
-local function u()
+local function s()
 ap:FireServer("CheckpointActivity","TriggerInteractable",at)
 task.wait(2)
-q=0
+o=0
 end
 
-local function v()
-if s then return end
-if not b()then
+local function t()
+if q then return end
+if not au()then
 warn("[SS] Cannot start — refs failed")
 return
 end
 
-local w=i()
-if not w then warn("[SS] Mount up before enabling");return end
-local x=j(w)
-if not x then warn("[SS] No HumanoidRootPart on mount");return end
+local u=g()
+if not u then warn("[SS] Mount up before enabling");return end
+local v=h(u)
+if not v then warn("[SS] No HumanoidRootPart on mount");return end
 
-r=w
-s=true
-q=0
-m,n=h(x)
+p=u
+q=true
+o=0
+k,l=f(v)
 
-f(w)
+d(u)
 
 
 if not as.currentObject then
-u()
+s()
 end
 
 
-p=as.ActivityChanged:Connect(function()
-if not s then return end
+n=as.ActivityChanged:Connect(function()
+if not q then return end
 task.wait(0.3)
 if as.currentObject==nil then
-if m then m.VectorVelocity=Vector3.zero end
+if k then k.VectorVelocity=Vector3.zero end
 task.wait(aj)
-if s and ac then
-local y=i()
-if y then f(y)end
-u()
+if q and ac then
+local w=g()
+if w then d(w)end
+s()
 end
 end
 end)
 
 
-o=am.Heartbeat:Connect(function()
-if not ac or not s then
-if m then m.VectorVelocity=Vector3.zero end
+m=am.Heartbeat:Connect(function()
+if not ac or not q then
+if k then k.VectorVelocity=Vector3.zero end
 return
 end
 
-local y=i()
-if not y then
-if m then m.VectorVelocity=Vector3.zero end
+local w=g()
+if not w then
+if k then k.VectorVelocity=Vector3.zero end
 return
 end
-local z=j(y)
-if not z then
-if m then m.VectorVelocity=Vector3.zero end
+local x=h(w)
+if not x then
+if k then k.VectorVelocity=Vector3.zero end
 return
 end
 
 
-local A=os.clock()
-if A-q>=ai then
-q=A
-y.lastTimeJumped=aq.Get()
+local y=os.clock()
+if y-o>=ai then
+o=y
+w.lastTimeJumped=aq.Get()
 end
 
 
 if not as.currentObject then
-if m then m.VectorVelocity=Vector3.zero end
+if k then k.VectorVelocity=Vector3.zero end
 return
 end
 
-local B,C,D=l()
-if not B then
-if m then m.VectorVelocity=Vector3.zero end
+local z,A,B=j()
+if not z then
+if k then k.VectorVelocity=Vector3.zero end
 return
 end
 
-local E=z.Position
-local F=B.position
-local G=(F-E).Magnitude
-local H=G<=af and ae or 0
-local I=(Vector3.new(F.X,F.Y+H,F.Z)-E).Unit
+local C=x.Position
+local D=z.position
+local E=(D-C).Magnitude
+local F=E<=af and ae or 0
+local G=(Vector3.new(D.X,D.Y+F,D.Z)-C).Unit
 
-m.VectorVelocity=I*ad
+k.VectorVelocity=G*ad
 
 if al then
-print(string.format("[SS] cp %d/%d | dist=%.1f | target=%s",C,D,G,tostring(F)))
+print(string.format("[SS] cp %d/%d | dist=%.1f | target=%s",A,B,E,tostring(D)))
 end
 end)
 end
 
 
 return{
-setEnabled=function(w)
-ac=w
-if w and not s then
-v()
-elseif not w and s then
+setEnabled=function(u)
+ac=u
+if u and not q then
 t()
+elseif not u and q then
+r()
 end
 end,
 
-setNoclip=function(w)
-ak=w
-if s then
-local x=i()
-if w then f(x)else g(x)end
+setNoclip=function(u)
+ak=u
+if q then
+local v=g()
+if u then d(v)else e(v)end
 end
 end,
 
-setMoveSpeed=function(w)ad=w end,
-setYBias=function(w)ae=w end,
-setCloseDist=function(w)af=w end,
-setTriggerDist=function(w)ah=w end,
-setJumpInterval=function(w)ai=w end,
-setRetriggerDelay=function(w)aj=w end,
-setDebug=function(w)al=w end,
-stop=t,
+setMoveSpeed=function(u)ad=u end,
+setYBias=function(u)ae=u end,
+setCloseDist=function(u)af=u end,
+setTriggerDist=function(u)ah=u end,
+setJumpInterval=function(u)ai=u end,
+setRetriggerDelay=function(u)aj=u end,
+setDebug=function(u)al=u end,
+stop=r,
 }
 end
 
@@ -9003,27 +9147,27 @@ local aq=a.c()
 local ar=a.d()
 local as=a.e()
 local at=a.f()
-local b=a.h()
-local c=a.i()
-local d=c(m_References,IslandTeleports)
-local e=a.j()
-local f=a.k()
-local g=a.g()
-local h=a.l()
+local au=a.h()
+local av=a.i()
+local b=av(m_References,IslandTeleports)
+local c=a.j()
+local d=a.k()
+local e=a.g()
+local f=a.l()
+local g=f()
+local h=a.m()
 local i=h()
-local j=a.m()
+local j=a.n()
 local k=j()
-local l=a.n()
-local m=l()
 
-local n=getgenv().Options
-local o=getgenv().Toggles
+local l=getgenv().Options
+local m=getgenv().Toggles
 
 ao.ShowToggleFrameInKeybinds=true
 ao.ShowCustomCursor=true
 ao.NotifySide="Left"
 
-local p=ao:CreateWindow({
+local n=ao:CreateWindow({
 
 
 
@@ -9045,13 +9189,13 @@ Size=UDim2.new(0,556,0,480),
 MenuFadeTime=0.2
 })
 
-local q=game:GetService("Players").LocalPlayer
-local r=game:GetService("VirtualUser")
+local o=game:GetService("Players").LocalPlayer
+local p=game:GetService("VirtualUser")
 
-q.Idled:Connect(function()
-r:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+o.Idled:Connect(function()
+p:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
 task.wait(1)
-r:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+p:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
 end)
 
 
@@ -9060,96 +9204,96 @@ end)
 
 
 
-local s={
+local q={
 
-HomePageLowkey=p:AddTab("Home"),
-Main=p:AddTab("Automation"),
+HomePageLowkey=n:AddTab("Home"),
+Main=n:AddTab("Automation"),
 
-Misc=p:AddTab("Misc"),
-["UI Settings"]=p:AddTab("UI Settings"),
+Misc=n:AddTab("Misc"),
+["UI Settings"]=n:AddTab("UI Settings"),
 }
 
 
-local t=s.HomePageLowkey:AddLeftGroupbox("Dev Notes")
+local r=q.HomePageLowkey:AddLeftGroupbox("Dev Notes")
 
-t:AddLabel('[+] Added Kouko Kaga')
-t:AddLabel('[+] Added Yukino Yukinoshita')
-t:AddLabel('[+] Fixed detections')
+r:AddLabel('[+] Added Kouko Kaga')
+r:AddLabel('[+] Added Yukino Yukinoshita')
+r:AddLabel('[+] Fixed detections')
 
-local u=s.HomePageLowkey:AddRightGroupbox("Session Information")
+local s=q.HomePageLowkey:AddRightGroupbox("Session Information")
 
-local v=tick()
-local w=u:AddLabel('Time Played: 0s')
+local t=tick()
+local u=s:AddLabel('Time Played: 0s')
 
 task.spawn(function()
 while true do
 task.wait(1)
 
-local x=math.floor(tick()-v)
+local v=math.floor(tick()-t)
 
-local y=math.floor(x/3600)
-local z=math.floor((x%3600)/60)
-local A=x%60
+local w=math.floor(v/3600)
+local x=math.floor((v%3600)/60)
+local y=v%60
 
-w:SetText(string.format(
+u:SetText(string.format(
 "Time Played: %02dh %02dm %02ds",
-y,z,A
+w,x,y
 ))
 end
 end)
 
-local x=u:AddLabel('Coins Earned: 0')
+local v=s:AddLabel('Coins Earned: 0')
 
 task.spawn(function()
 while true do
 task.wait(2)
-local y=b.getStats()
-x:SetText(string.format("Coins Earned: %d",y.coins))
+local w=au.getStats()
+v:SetText(string.format("Coins Earned: %d",w.coins))
 end
 end)
 
-local y=u:AddLabel('Horses Captured: 0')
+local w=s:AddLabel('Horses Captured: 0')
 
 task.spawn(function()
 while true do
 task.wait(2)
-local z=b.getStats()
-y:SetText(string.format("Horses Captured: %d",z.captures))
+local x=au.getStats()
+w:SetText(string.format("Horses Captured: %d",x.captures))
 end
 end)
 
-local z=s.Main:AddLeftTabbox()
+local x=q.Main:AddLeftTabbox()
 
-local A=z:AddTab("Horses")
-local B=z:AddTab("Sell")
-local C=z:AddTab("Lassos")
+local y=x:AddTab("Horses")
+local z=x:AddTab("Sell")
+local A=x:AddTab("Lassos")
 
-A:AddToggle('Autofarm_Enable',{
+y:AddToggle('Autofarm_Enable',{
 Text='Enable',
 Default=false,
 Tooltip='Enables Autofarm',
 
-Callback=function(D)
-ar.setEnabled(D)
+Callback=function(B)
+ar.setEnabled(B)
 end
 })
 
-A:AddToggle("AutoLasso",{
+y:AddToggle("AutoLasso",{
 Text="Lasso",
 Default=false,
 Tooltip="Pulls out lasso",
-Callback=function(D)
-as.setEnabled(D)
+Callback=function(B)
+as.setEnabled(B)
 end,
 })
 
-A:AddToggle('AutoCapture',{
+y:AddToggle('AutoCapture',{
 Text='Capture',
 Default=false,
 Tooltip='Captures the horse',
 
-Callback=function(D)
-at.setEnabled(D)
+Callback=function(B)
+at.setEnabled(B)
 end
 })
 
@@ -9164,7 +9308,7 @@ end
 
 
 
-A:AddSlider('CaptureRate',{
+y:AddSlider('CaptureRate',{
 Text='Capture Rate',
 Default=1,
 Min=1,
@@ -9173,8 +9317,8 @@ Rounding=2,
 Compact=true,
 HideMax=true,
 
-Callback=function(D)
-at.setDuration(D)
+Callback=function(B)
+at.setDuration(B)
 end
 })
 
@@ -9192,52 +9336,52 @@ end
 
 
 
-A:AddToggle('autotravel',{
+y:AddToggle('autotravel',{
 Text='Travel',
 Default=false,
 Tooltip='Enables autotravel',
 
-Callback=function(D)
-ar.setAutotravel(D)
+Callback=function(B)
+ar.setAutotravel(B)
 end
 })
 
-local D={
+local B={
 ["Stable Island"]=true,
 ["Private"]=true,
 ["Tutorial Island"]=true,
 }
 
-local function E()
-local F={}
-local G=workspace:FindFirstChild("Islands")
-if G then
-for H,I in ipairs(G:GetChildren())do
-if not D[I.Name]then
-table.insert(F,I.Name)
+local function C()
+local D={}
+local E=workspace:FindFirstChild("Islands")
+if E then
+for F,G in ipairs(E:GetChildren())do
+if not B[G.Name]then
+table.insert(D,G.Name)
 end
 end
 end
-table.sort(F)
-return F
+table.sort(D)
+return D
 end
 
-local F=E()
+local D=C()
 
-A:AddDropdown("IslandSelection",{
+y:AddDropdown("IslandSelection",{
 Text="Select Islands",
-Values=F,
+Values=D,
 Default={},
 Multi=true,
 Tooltip="Select which islands to farm",
 
-Callback=function(G)
-for H,I in ipairs(F)do
-ar.setIsland(I,false)
+Callback=function(E)
+for F,G in ipairs(D)do
+ar.setIsland(G,false)
 end
-for H,I in pairs(G)do
-if I then
-ar.setIsland(H,true)
+for F,G in pairs(E)do
+if G then
+ar.setIsland(F,true)
 end
 end
 end,
@@ -9246,17 +9390,17 @@ Disabled=false,
 Visible=true,
 })
 
-B:AddToggle('Autosell',{
+z:AddToggle('Autosell',{
 Text='Auto Sell',
 Default=false,
 Tooltip='Automatically sells horses',
 
-Callback=function(G)
-b.setEnabled(G)
+Callback=function(E)
+au.setEnabled(E)
 end
 })
 
-local G={
+local E={
 
 ["Halloween 2026"]="halloween",
 ["Autumn 2026"]="autumn2026",
@@ -9340,37 +9484,37 @@ local G={
 }
 
 
-local H={}
-for I,J in pairs(G)do
-H[J]=I
+local F={}
+for G,H in pairs(E)do
+F[H]=G
 end
 
 
-local I={}
-for J,K in pairs(G)do
-table.insert(I,J)
+local G={}
+for H,I in pairs(E)do
+table.insert(G,H)
 end
-table.sort(I)
+table.sort(G)
 
-B:AddDropdown("FilterTypeDropdown",{
+z:AddDropdown("FilterTypeDropdown",{
 Text="Filter",
-Values=I,
+Values=G,
 Default=0,
 Multi=true,
 Tooltip="Select which horse types to lock instead of sell",
 
-Callback=function(J)
+Callback=function(H)
 
-for K,L in pairs(G)do
-b.setLockOption(L,false)
+for I,J in pairs(E)do
+au.setLockOption(J,false)
 end
 
 
-for K,L in pairs(J)do
-if L then
-local M=G[K]
-if M then
-b.setLockOption(M,true)
+for I,J in pairs(H)do
+if J then
+local K=E[I]
+if K then
+au.setLockOption(K,true)
 end
 end
 end
@@ -9382,72 +9526,72 @@ Visible=true,
 
 print("If you're reading this, you're a nigger on wallahi..")
 
-B:AddButton("Pickup Horse",function()
-b.pickupFollower()
+z:AddButton("Pickup Horse",function()
+au.pickupFollower()
 end)
 
-B:AddDivider()
+z:AddDivider()
 
-B:AddToggle("WebhookEnabled",{
+z:AddToggle("WebhookEnabled",{
 Text="Use Webhook",
 Default=false,
 Tooltip="sends a message thru webhook each time a horse is locked",
-Callback=function(J)
-b.setWebhookEnabled(J)
+Callback=function(H)
+au.setWebhookEnabled(H)
 end,
 })
 
 
-B:AddInput("WebhookURL",{
+z:AddInput("WebhookURL",{
 Text="Webhook URL",
 Default="",
 Numeric=false,
 Finished=false,
 Tooltip="discord webhook input",
 Placeholder="https://discord.com/api/webhooks/...",
-Callback=function(J)
-b.setWebhook(J)
+Callback=function(H)
+au.setWebhook(H)
 end,
 })
 
-B:AddButton("Test Webhook",function()
-b.testWebhook()
+z:AddButton("Test Webhook",function()
+au.testWebhook()
 end)
 
-local J=as.getCraftableLassos()
-local K={}
-local L={}
+local H=as.getCraftableLassos()
+local I={}
+local J={}
 
-for M,N in ipairs(J)do
-local O=N.name.." (str "..N.strength..")"
-table.insert(K,O)
-L[O]=N.id
+for K,L in ipairs(H)do
+local M=L.name.." (str "..L.strength..")"
+table.insert(I,M)
+J[M]=L.id
 end
 
-C:AddToggle("AutoCraftLasso",{
+A:AddToggle("AutoCraftLasso",{
 Text="Auto Craft",
 Default=false,
 Tooltip="makes lassos when ur ur running low",
-Callback=function(M)
-as.setCraftEnabled(M)
+Callback=function(K)
+as.setCraftEnabled(K)
 end,
 })
 
-C:AddDropdown("LassoToCraft",{
+A:AddDropdown("LassoToCraft",{
 Text="Lasso Type",
-Values=K,
+Values=I,
 Default=1,
 Multi=false,
 Tooltip="which lasso to restock",
-Callback=function(M)
-local N=L[M]
-if N then as.setSelectedLasso(N)end
+Callback=function(K)
+local L=J[K]
+if L then as.setSelectedLasso(L)end
 end,
 Disabled=false,
 Visible=true,
 })
 
-C:AddSlider("LassoRestockThreshold",{
+A:AddSlider("LassoRestockThreshold",{
 Text="Restock Threshold",
 Default=50,
 Min=1,
@@ -9456,12 +9600,12 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="threshold til buying more lassos",
-Callback=function(M)
-as.setRestockThreshold(M)
+Callback=function(K)
+as.setRestockThreshold(K)
 end,
 })
 
-C:AddSlider("LassoRestockAmount",{
+A:AddSlider("LassoRestockAmount",{
 Text="Restock Amount",
 Default=100,
 Min=1,
@@ -9470,12 +9614,12 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="how many lassos u want",
-Callback=function(M)
-as.setRestockAmount(M)
+Callback=function(K)
+as.setRestockAmount(K)
 end,
 })
 
-C:AddButton("Restock Now",function()
+A:AddButton("Restock Now",function()
 as.triggerRestock()
 end)
 
@@ -9662,17 +9806,17 @@ end)
 
 
 
-local M=s.Main:AddLeftTabbox()
+local K=q.Main:AddLeftTabbox()
 
-local N=M:AddTab("Train")
+local L=K:AddTab("Train")
 
-N:AddToggle("AutoTrainEnabled",{
+L:AddToggle("AutoTrainEnabled",{
 Text="Cross Country",
 Default=false,
 Tooltip="Automatically completes cross country",
-Callback=function(O)
-i.setEnabled(O)
-i.setNoclip(O)
+Callback=function(M)
+g.setEnabled(M)
+g.setNoclip(M)
 end,
 })
 
@@ -9687,9 +9831,9 @@ end,
 
 
 
-local O=M:AddTab("Settings")
+local M=K:AddTab("Settings")
 
-O:AddSlider("TrainSpeed",{
+M:AddSlider("TrainSpeed",{
 Text="Speed",
 Default=42,
 Min=20,
@@ -9698,8 +9842,8 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="training speed",
-Callback=function(P)
-i.setMoveSpeed(P)
+Callback=function(N)
+g.setMoveSpeed(N)
 end,
 })
 
@@ -9727,21 +9871,21 @@ end,
 
 
 
-local P=s.Misc:AddLeftTabbox()
+local N=q.Misc:AddLeftTabbox()
 
-local Q=P:AddTab("Player")
-local R=P:AddTab("Horse")
+local O=N:AddTab("Player")
+local P=N:AddTab("Horse")
 
-Q:AddToggle("WalkspeedEnabled",{
+O:AddToggle("WalkspeedEnabled",{
 Text="Walkspeed",
 Default=false,
 Tooltip="Enhances characters speed",
-Callback=function(S)
-e.setEnabled(S)
+Callback=function(Q)
+c.setEnabled(Q)
 end,
 })
 
-Q:AddSlider("WalkspeedValue",{
+O:AddSlider("WalkspeedValue",{
 Text="Walkspeed Value",
 Default=16,
 Min=16,
@@ -9750,21 +9894,21 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="walkspeed value",
-Callback=function(S)
-e.setValue(S)
+Callback=function(Q)
+c.setValue(Q)
 end,
 })
 
-Q:AddToggle("JumpPowerEnabled",{
+O:AddToggle("JumpPowerEnabled",{
 Text="JumpPower",
 Default=false,
 Tooltip="Enhances JumpPower",
-Callback=function(S)
-e.setJumpEnabled(S)
+Callback=function(Q)
+c.setJumpEnabled(Q)
 end,
 })
 
-Q:AddSlider("JumpPowerValue",{
+O:AddSlider("JumpPowerValue",{
 Text="JumpPower Value",
 Default=50,
 Min=0,
@@ -9773,21 +9917,21 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="jumppower value",
-Callback=function(S)
-e.setJumpValue(S)
+Callback=function(Q)
+c.setJumpValue(Q)
 end,
 })
 
-R:AddToggle("HWalkspeedEnabled",{
+P:AddToggle("HWalkspeedEnabled",{
 Text="Walkspeed",
 Default=false,
 Tooltip="Enhances horses speed",
-Callback=function(S)
-f.setEnabled(S)
+Callback=function(Q)
+d.setEnabled(Q)
 end,
 })
 
-R:AddSlider("HWalkspeedValue",{
+P:AddSlider("HWalkspeedValue",{
 Text="Walkspeed Value",
 Default=16,
 Min=16,
@@ -9796,21 +9940,21 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="walkspeed value",
-Callback=function(S)
-f.setValue(S)
+Callback=function(Q)
+d.setValue(Q)
 end,
 })
 
-R:AddToggle("HJumpPowerEnabled",{
+P:AddToggle("HJumpPowerEnabled",{
 Text="JumpPower",
 Default=false,
 Tooltip="Enhances horses JumpPower",
-Callback=function(S)
-f.setJumpEnabled(S)
+Callback=function(Q)
+d.setJumpEnabled(Q)
 end,
 })
 
-R:AddSlider("HJumpPowerValue",{
+P:AddSlider("HJumpPowerValue",{
 Text="JumpPower Value",
 Default=50,
 Min=0,
@@ -9819,41 +9963,41 @@ Rounding=0,
 Compact=true,
 HideMax=true,
 Tooltip="jumppower value",
-Callback=function(S)
-f.setJumpValue(S)
+Callback=function(Q)
+d.setJumpValue(Q)
 end,
 })
 
-local S=s.Misc:AddRightGroupbox("Performance")
+local Q=q.Misc:AddRightGroupbox("Performance")
 
-local T=Instance.new("ScreenGui")
-T.Name="BackgroundCover"
-T.DisplayOrder=-1
-T.IgnoreGuiInset=true
-T.Parent=game:GetService("CoreGui")
+local R=Instance.new("ScreenGui")
+R.Name="BackgroundCover"
+R.DisplayOrder=-1
+R.IgnoreGuiInset=true
+R.Parent=game:GetService("CoreGui")
 
-local U=Instance.new("Frame",T)
-U.Size=UDim2.new(1,0,1,0)
-U.BackgroundColor3=Color3.fromRGB(0,0,0)
-U.ZIndex=1
-U.BorderSizePixel=0
-U.Visible=false
+local S=Instance.new("Frame",R)
+S.Size=UDim2.new(1,0,1,0)
+S.BackgroundColor3=Color3.fromRGB(0,0,0)
+S.ZIndex=1
+S.BorderSizePixel=0
+S.Visible=false
 
-local V=Instance.new("TextLabel",U)
-V.Size=UDim2.new(1,0,1,0)
-V.Position=UDim2.new(0,0,0,0)
-V.BackgroundTransparency=1
-V.TextColor3=Color3.fromRGB(255,255,255)
-V.Font=Enum.Font.SourceSansBold
-V.TextSize=18
-V.ZIndex=2
-V.TextXAlignment=Enum.TextXAlignment.Center
-V.TextYAlignment=Enum.TextYAlignment.Center
-V.TextWrapped=true
-V.Text=""
+local T=Instance.new("TextLabel",S)
+T.Size=UDim2.new(1,0,1,0)
+T.Position=UDim2.new(0,0,0,0)
+T.BackgroundTransparency=1
+T.TextColor3=Color3.fromRGB(255,255,255)
+T.Font=Enum.Font.SourceSansBold
+T.TextSize=18
+T.ZIndex=2
+T.TextXAlignment=Enum.TextXAlignment.Center
+T.TextYAlignment=Enum.TextYAlignment.Center
+T.TextWrapped=true
+T.Text=""
 
 
-local W={
+local U={
 mismatchHairColour="Mismatch Hair",
 halloween="Halloween 2026",
 autumn2026="Autumn 2026",
@@ -9869,7 +10013,7 @@ rareCoat="Rare Coat",
 }
 
 
-local X={
+local V={
 "horned",
 "mismatchHairColour",
 "naturallyDyedHairColour",
@@ -9885,59 +10029,59 @@ local X={
 }
 
 
+local W={}
+for X,Y in ipairs(V)do
+W[Y]=true
+end
+
+local X={}
+for Y,Z in ipairs(V)do
+table.insert(X,U[Z])
+end
+
 local Y={}
-for Z,_ in ipairs(X)do
-Y[_]=true
-end
-
-local Z={}
-for _,au in ipairs(X)do
-table.insert(Z,W[au])
-end
-
-local au={}
-for _,av in pairs(W)do
-au[av]=_
+for Z,_ in pairs(U)do
+Y[_]=Z
 end
 
 task.spawn(function()
 while true do
 task.wait(1)
 
-if not U.Visible then continue end
-if not b then continue end
+if not S.Visible then continue end
+if not au then continue end
 
-local av,_=pcall(function()return b.getStats()end)
-if not av or not _ then continue end
+local Z,_=pcall(function()return au.getStats()end)
+if not Z or not _ then continue end
 
 local aw={}
 table.insert(aw,string.format("Sold: %d   Locked: %d   Coins: %d",
 _.sold,_.locked,_.coins))
 table.insert(aw,"")
 
-for ax,ay in ipairs(X)do
-if Y[ay]then
+for ax,ay in ipairs(V)do
+if W[ay]then
 local az=_.lockedByReason and _.lockedByReason[ay]or 0
-table.insert(aw,string.format("%s: %d",W[ay],az))
+table.insert(aw,string.format("%s: %d",U[ay],az))
 end
 end
 
-V.Text=table.concat(aw,"\n")
+T.Text=table.concat(aw,"\n")
 end
 end)
-local av={}
+local aw={}
 
-S:AddToggle('MuteAmbientMusic',{
+Q:AddToggle('MuteAmbientMusic',{
 Text='Ambient Music',
 Default=false,
 Tooltip='Turns on or off ambient music or sounds',
-Callback=function(aw)
-local ax=game:GetService("SoundService")
-local ay=ax:GetDescendants()
+Callback=function(ax)
+local ay=game:GetService("SoundService")
+local az=ay:GetDescendants()
 
-for az,_ in ipairs(ay)do
+for Z,_ in ipairs(az)do
 if _:IsA("Sound")then
-if aw then
+if ax then
 
 _.Playing=false
 else
@@ -9949,35 +10093,35 @@ end
 end
 })
 
-S:AddToggle('NoGraphics',{
+Q:AddToggle('NoGraphics',{
 Text='No Graphics',
 Default=false,
 Tooltip='Disables 3D rendering with a black background',
-Callback=function(aw)
+Callback=function(ax)
 do
-game:GetService("RunService"):Set3dRenderingEnabled(not aw)
-U.Visible=aw
+game:GetService("RunService"):Set3dRenderingEnabled(not ax)
+S.Visible=ax
 end
 end
 })
 
-S:AddDropdown("OverlayStatsDisplay",{
+Q:AddDropdown("OverlayStatsDisplay",{
 Text="Overlay Stats",
-Values=Z,
-Default=Z,
+Values=X,
+Default=X,
 Multi=true,
 Tooltip="Choose which lock types to show on the black screen overlay",
 
-Callback=function(aw)
+Callback=function(ax)
 
-for ax in pairs(Y)do
-Y[ax]=false
+for ay in pairs(W)do
+W[ay]=false
 end
 
-for ax,ay in pairs(aw)do
-if ay then
-local az=au[ax]
-if az then Y[az]=true end
+for ay,az in pairs(ax)do
+if az then
+local Z=Y[ay]
+if Z then W[Z]=true end
 end
 end
 end,
@@ -9986,18 +10130,18 @@ Disabled=false,
 Visible=true,
 })
 
-local aw=false
-local ax=60
+local ax=false
+local ay=60
 
-S:AddToggle('SetFPS',{
+Q:AddToggle('SetFPS',{
 Text='FPS Cap',
 Default=false,
 Tooltip='Caps the game FPS at the slider value',
-Callback=function(ay)
+Callback=function(az)
 do
-aw=ay
-if aw then
-setfpscap(ax)
+ax=az
+if ax then
+setfpscap(ay)
 else
 setfpscap(0)
 end
@@ -10005,29 +10149,29 @@ end
 end
 })
 
-S:AddSlider('FPSCap',{
+Q:AddSlider('FPSCap',{
 Text='FPS Cap Value',
 Default=60,
 Min=1,
 Max=240,
 Rounding=1,
 Compact=false,
-Callback=function(ay)
+Callback=function(az)
 do
-ax=ay
-if aw then
-setfpscap(ay)
+ay=az
+if ax then
+setfpscap(az)
 end
 end
 end
 })
 
-local ay=s.Misc:AddLeftGroupbox("Redeem")
+local az=q.Misc:AddLeftGroupbox("Redeem")
 
-ay:AddButton("Redeem Codes",function()
+az:AddButton("Redeem Codes",function()
 task.spawn(function()
-local az=game:GetService("ReplicatedStorage")
-local _=require(az:WaitForChild("References"))
+local Z=game:GetService("ReplicatedStorage")
+local _=require(Z:WaitForChild("References"))
 local aA=_.Flags
 local aB=require(_.PlayerScripts.Priority:WaitForChild("Data"))
 local aC=_.Utilities.Network
@@ -10051,38 +10195,38 @@ end
 end)
 end)
 
-local function az(aA,aB,aC)
+local function aA(aB,aC,aD)
 task.spawn(function()
-local aD=game:GetService("ReplicatedStorage")
-local aE=require(aD:WaitForChild("References"))
-local aF=aE.Utilities.Network
+local aE=game:GetService("ReplicatedStorage")
+local aF=require(aE:WaitForChild("References"))
+local aG=aF.Utilities.Network
 
 
-for aG=1,aC do
-local aH,_=pcall(function()
-return aF:InvokeServer("TradeIn","Trade",aA)
+for aH=1,aD do
+local Z,_=pcall(function()
+return aG:InvokeServer("TradeIn","Trade",aB)
 end)
-if aH and _ then
+if Z and _ then
 
 else
 
 end
-if aG<aC then task.wait(0.8)end
+if aH<aD then task.wait(0.8)end
 end
 
 end)
 end
 
-ay:AddButton("Golden Apples (20)",function()
-az("goldenAppleBasket","Golden Apples",1)
+az:AddButton("Golden Apples (20)",function()
+aA("goldenAppleBasket","Golden Apples",1)
 end)
 
-ay:AddButton("Volcanic Minerals (5)",function()
-az("volcanicMinerals","Volcanic Minerals",1)
+az:AddButton("Volcanic Minerals (5)",function()
+aA("volcanicMinerals","Volcanic Minerals",1)
 end)
 
-ay:AddButton("Training Receipts (100)",function()
-az("trainingReceipts","Training Receipts",1)
+az:AddButton("Training Receipts (100)",function()
+aA("trainingReceipts","Training Receipts",1)
 end)
 
 
@@ -10183,18 +10327,18 @@ end)
 
 
 
-local aA=s.Misc:AddLeftGroupbox("Inherited")
+local aB=q.Misc:AddLeftGroupbox("Inherited")
 
-aA:AddToggle("ServerHopEnabled",{
+aB:AddToggle("ServerHopEnabled",{
 Text="Server Hop",
 Default=false,
 Tooltip="After all islands are exhausted, hop via Training Island to the selected island",
-Callback=function(aB)
-ar.setServerHop(aB)
+Callback=function(aC)
+ar.setServerHop(aC)
 end,
 })
 
-aA:AddDropdown("IslandToGoBackTo",{
+aB:AddDropdown("IslandToGoBackTo",{
 Text="Return Island",
 Values={
 "LowTier",
@@ -10204,23 +10348,23 @@ Values={
 Default=1,
 Multi=false,
 Tooltip="Select an island to return to after server hop",
-Callback=function(aB)
-ar.setIslandChoice(aB)
+Callback=function(aC)
+ar.setIslandChoice(aC)
 end,
 Disabled=false,
 Visible=true,
 })
 
-local aB=s.Misc:AddRightGroupbox("Teleport")
+local aC=q.Misc:AddRightGroupbox("Teleport")
 
 
 
 
-local aC=game:GetService("ReplicatedStorage")
-local aD=require(aC:WaitForChild("References"))
-local aE=require(aD.PlayerScripts:WaitForChild("Secondary"):WaitForChild("TravelHandler"))
+local aD=game:GetService("ReplicatedStorage")
+local aE=require(aD:WaitForChild("References"))
+local aF=require(aE.PlayerScripts:WaitForChild("Secondary"):WaitForChild("TravelHandler"))
 
-local aF={
+local aG={
 
 "Mainland",
 "Blizzard Island",
@@ -10238,7 +10382,7 @@ local aF={
 "Rescue Island",
 }
 
-local aG={
+local aH={
 ["Mainland"]=8,
 ["Blizzard Island"]=1,
 ["Forest Island"]=1,
@@ -10260,17 +10404,17 @@ local aG={
 ["Wild Island"]=1,
 }
 
-local function aH(_)
+local function Z(_)
 if not _ then return end
-local aI=aG[_]or 1
+local aI=aH[_]or 1
 pcall(function()
-aE.Travel(_,aI)
+aF.Travel(_,aI)
 end)
 end
 
-aB:AddDropdown("IslandTravel",{
+aC:AddDropdown("IslandTravel",{
 Text="Travel to Island",
-Values=aF,
+Values=aG,
 Default=1,
 Multi=false,
 Tooltip="Select an island to travel to",
@@ -10281,8 +10425,8 @@ Disabled=false,
 Visible=true,
 })
 
-aB:AddButton("Travel",function()
-aH(selected_island)
+aC:AddButton("Travel",function()
+Z(selected_island)
 end)
 
 ao:SetWatermarkVisibility(true)
@@ -10321,7 +10465,7 @@ end)
 
 
 
-local aN=s["UI Settings"]:AddLeftGroupbox("Menu")
+local aN=q["UI Settings"]:AddLeftGroupbox("Menu")
 
 
 
@@ -10334,7 +10478,7 @@ task.wait(2)
 loadstring(game:HttpGet("https://raw.githubusercontent.com/bananasxyz/satanas/refs/heads/main/olduimandem.lua"))()
 end)
 
-ao.ToggleKeybind=n.MenuKeybind
+ao.ToggleKeybind=l.MenuKeybind
 
 
 
@@ -10363,11 +10507,11 @@ aq:SetFolder("coconut/whi")
 
 
 
-aq:BuildConfigSection(s["UI Settings"])
+aq:BuildConfigSection(q["UI Settings"])
 
 
 
-ap:ApplyToTab(s["UI Settings"])
+ap:ApplyToTab(q["UI Settings"])
 
 
 
